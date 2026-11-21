@@ -1,0 +1,9 @@
+../Src/ili9341.c:12:13:write_cmd	1
+../Src/ili9341.c:20:13:write_data	1
+../Src/ili9341.c:28:13:cmd_data	2
+../Src/ili9341.c:34:13:set_window	1
+../Src/ili9341.c:43:6:ILI9341_Init	1
+../Src/ili9341.c:85:6:ILI9341_FillRect	10
+../Src/ili9341.c:113:6:ILI9341_FillScreen	1
+../Src/ili9341.c:118:6:ILI9341_DrawPixel	1
+../Src/ili9341.c:123:6:ILI9341_FillCircle	3

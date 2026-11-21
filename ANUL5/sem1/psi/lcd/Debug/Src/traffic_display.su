@@ -1,0 +1,7 @@
+../Src/traffic_display.c:58:13:draw_digit	48	static
+../Src/traffic_display.c:85:13:draw_lamps	16	static
+../Src/traffic_display.c:94:17:phase_ms	16	static
+../Src/traffic_display.c:105:17:phase_color	16	static
+../Src/traffic_display.c:115:13:enter_state	16	static
+../Src/traffic_display.c:131:6:Traffic_Init	16	static
+../Src/traffic_display.c:138:6:Traffic_Update	32	static
