@@ -31,6 +31,7 @@ struct Vehicle {
   }
 
   void setClock(int16_t minuteOfDay) { clockMsOfDay = (int32_t)minuteOfDay * 60000; }
+  void setClockSeconds(int32_t secondOfDay) { clockMsOfDay = secondOfDay * 1000; }
   void resetTrip() { stored.tripMeters = 0; }
 
   VehicleData snapshot() const {

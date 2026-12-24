@@ -49,14 +49,27 @@ void saveIfDue() {
 
 #if LAB_CONSOLE
 void printHelp() {
-  Serial.println("time HH:MM | speed 0-250 | range 0-9999 | temp -500..1000 (0.1 C)");
+  Serial.println("time HH:MM[:SS] | speed 0-250 | range 0-9999 | temp -500..1000 (0.1 C)");
   Serial.println("trip reset | status | lab reset");
+}
+
+// Accepts HH:MM or HH:MM:SS; returns seconds of day or -1
+int32_t parseTimeOfDay(const char *s) {
+  int16_t hm = parseClock(s);
+  if (strlen(s) == 5) return hm < 0 ? -1 : (int32_t)hm * 60;
+  if (strlen(s) == 8 && s[5] == ':' && s[6] >= '0' && s[6] <= '5' &&
+      s[7] >= '0' && s[7] <= '9') {
+    char hhmm[6]; memcpy(hhmm, s, 5); hhmm[5] = '\0';
+    hm = parseClock(hhmm);
+    return hm < 0 ? -1 : (int32_t)hm * 60 + (s[6] - '0') * 10 + (s[7] - '0');
+  }
+  return -1;
 }
 
 void handleCommand(const char *cmd) {
   long v;
-  if (!strncmp(cmd, "time ", 5) && parseClock(cmd + 5) >= 0) {
-    car.setClock(parseClock(cmd + 5));
+  if (!strncmp(cmd, "time ", 5) && parseTimeOfDay(cmd + 5) >= 0) {
+    car.setClockSeconds(parseTimeOfDay(cmd + 5));
   } else if (!strncmp(cmd, "speed ", 6) && parseNumber(cmd + 6, 0, 250, v)) {
     car.speedKmh = v;
     if (v == 0) save();                      // save when the simulated car stops
